@@ -1,8 +1,8 @@
-# PhoneGPT, by Udgam Labs
+# PhoneGPT
 
 Train a small language model on an Android phone's own CPU, from random weights, with no root and no app.
 
-**Links:** [the write-up](https://udgamlabs.com/blog/phonegpt) · [the trained model on Hugging Face](https://huggingface.co/udgamlabs/PhoneGPT) · [the stream recording](https://www.youtube.com/watch?v=gXQFqCBB91U)
+[Model page](https://udgamlabs.com/models/phonegpt) · [Hugging Face](https://huggingface.co/udgamlabs/PhoneGPT) · [Write-up](https://udgamlabs.com/blog/phonegpt) · [Stream recording](https://www.youtube.com/watch?v=gXQFqCBB91U)
 
 We ran this live on a 2021 Galaxy F62 against the 1.4697 in nanoGPT's README. It missed by 0.0047: best 1.4663 at one
 checkpoint, not two in a row. Story, results and limits: https://udgamlabs.com/blog/phonegpt
@@ -74,13 +74,27 @@ zig cc -O3 -ffast-math -o phone_sample phone_sample.c -lpthread -lm
 ./phone_sample live_step018000.bin 500
 ```
 
+## Where it falls short
+
+From the [PhoneGPT model page](https://udgamlabs.com/models/phonegpt):
+
+- It missed. One checkpoint under the line doesn't meet the rule we set before the start.
+- The model isn't useful for anything except this. It writes Shakespeare-shaped nonsense, from a tiny text.
+- 1.4697 is a score from a small teaching run, not a measure of a good language model.
+- It's one live run on one phone. We haven't tested other phones.
+
 ## Credit
 
 `phone_gpt.c` is adapted from [llm.c](https://github.com/karpathy/llm.c) by Andrej Karpathy (MIT). The target comes from
 his [nanoGPT](https://github.com/karpathy/nanoGPT) and the text from his [char-rnn](https://github.com/karpathy/char-rnn).
 He isn't involved in this.
 
-## About
+---
+
+## About Udgam Labs
+
+Udgam Labs is an independent AI research lab. We work from first principles: before we build, we understand why things work, whether we are training a model, fine-tuning one or applying AI to a new problem. Today we build free, open and useful AI models, and we publish them with honest numbers and a plain account of where each one falls short. Udgam (उद्गम) is Sanskrit for origin.
+
+[udgamlabs.com](https://udgamlabs.com)
 
 Udgam Labs · AI research from first principles
-https://udgamlabs.com
